@@ -13,6 +13,10 @@ def main():
         from web.app import run_web
 
         run_web()
+    elif mode == "chainlit":
+        from chainlit_app import run_chainlit
+
+        run_chainlit()
     elif mode == "feishu":
         from feishu.bot import run_feishu
 
@@ -27,7 +31,7 @@ def main():
         asyncio.run(run_eval())
     else:
         print(f"Unknown mode: {mode}")
-        print("Usage: python main.py [cli|web|feishu|train|eval]")
+        print("Usage: python main.py [cli|web|chainlit|feishu|train|eval]")
         sys.exit(1)
 
 

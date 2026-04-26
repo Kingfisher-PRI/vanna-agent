@@ -9,9 +9,10 @@ Chinese Text-to-SQL Agent built on **Vanna 2.0** (not 0.x). Users ask questions 
 ## Commands
 
 ```bash
-uv run main.py cli      # Interactive CLI
-uv run main.py web      # FastAPI Web UI → http://localhost:8000
-uv run main.py feishu   # Feishu bot webhook server
+uv run main.py cli       # Interactive CLI
+uv run main.py web       # FastAPI Web UI → http://localhost:8000
+uv run main.py chainlit  # Chainlit Web UI → http://localhost:8000 (recommended)
+uv run main.py feishu    # Feishu bot webhook server
 uv run main.py train    # Load training data into ChromaDB
 uv run main.py eval     # Run evaluation against held-out test cases
 uv add <package>        # Add dependency (uses uv, not pip)

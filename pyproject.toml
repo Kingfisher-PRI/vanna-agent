@@ -15,4 +15,7 @@ dependencies = [
     "chromadb>=1.5.8",
     "sentence-transformers>=5.4.1",
     "sqlglot>=25.0.0",
+    "chainlit>=2.0.0",
+    "aiosqlite>=0.22.1",
+    "greenlet>=3.4.0",
 ]

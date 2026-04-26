@@ -17,3 +17,7 @@ data/
 
 # Training data (may contain sensitive schema info)
 training/data/
+
+# Chainlit
+.chainlit/
+public/files/
