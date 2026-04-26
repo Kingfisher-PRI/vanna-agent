@@ -1,0 +1,17 @@
+[project]
+name = "vanna-agent"
+version = "0.1.0"
+description = "Text-to-SQL Agent powered by Vanna 2.0"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "vanna[openai]>=2.0.2",
+    "psycopg2-binary>=2.9.12",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+    "httpx>=0.27",
+    "uvicorn>=0.29",
+    "fastapi>=0.136.1",
+    "chromadb>=1.5.8",
+    "sentence-transformers>=5.4.1",
+]
