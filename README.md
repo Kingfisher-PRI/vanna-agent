@@ -16,11 +16,24 @@ cp .env.example .env
 uv run main.py train
 
 # 4. 启动
-uv run main.py cli      # 命令行交互模式
-uv run main.py web      # Web UI → http://localhost:8000
-uv run main.py feishu   # 飞书机器人
-uv run main.py eval     # 跑评估集，测试准确率
+uv run main.py chainlit  # Chainlit Web UI（推荐）→ http://localhost:8000
+uv run main.py cli       # 命令行交互模式
+uv run main.py web       # 原生 FastAPI Web UI
+uv run main.py feishu    # 飞书机器人
+uv run main.py eval      # 跑评估集，测试准确率
 ```
+
+## Chainlit Web UI
+
+推荐使用 `chainlit` 模式，提供 ChatGPT 级别的对话体验：
+
+- **对话历史持久化** — 所有对话自动保存到 SQLite，刷新页面、重启服务后均可查看和继续
+- **表格展示** — SQL 查询结果以内联表格展示，支持排序、搜索、分页
+- **CSV 导出** — 每次查询结果附带 CSV 下载按钮，Excel 兼容编码
+- **SQL 可见** — 每次查询展示生成的 SQL 代码块
+- **用户认证** — 登录后对话按用户隔离
+
+首次启动需要登录，默认账号 `admin` / `admin`（可在 `chainlit_app.py` 中修改）。
 
 ## 配置说明
 
@@ -68,6 +81,14 @@ SQL_MAX_LIMIT=1000           # 无 LIMIT 的查询自动追加此上限
 ```
 
 Agent 只允许执行单条 SELECT 查询，DROP/INSERT/UPDATE/DELETE/多语句全部被拦截。
+
+### Chainlit 认证
+
+```bash
+CHAINLIT_AUTH_SECRET=       # JWT 签名密钥（已预置，可自行更换）
+```
+
+更换方法：运行 `uv run python3 -c "import secrets; print(secrets.token_urlsafe(32))"` 生成新密钥。
 
 ### Langfuse 可观测性（可选）
 
@@ -170,7 +191,7 @@ SQL 不会直接丢给数据库，经过三重护栏：
 - ≤50行：完整发送给 LLM
 - \>50行：前20行 + 后5行 + `df.describe()` 统计摘要
 
-完整 CSV 始终保存到 `data/query_results/`，Web UI 可下载。
+完整 CSV 始终保存到 `data/query_results/`，Chainlit UI 提供一键下载。
 
 LLM 二次调用时使用精简 prompt（~200字），不再重复注入 DDL/QA/文档，节省 token。
 
@@ -215,7 +236,8 @@ uv run main.py eval
 
 ```
 vanna_agent/
-├── main.py                  # 入口（cli/web/feishu/train/eval）
+├── main.py                  # 入口（cli/web/chainlit/feishu/train/eval）
+├── chainlit_app.py          # Chainlit Web UI 适配层
 ├── .env                     # 所有配置
 ├── config/settings.py       # Pydantic Settings
 ├── agent/
@@ -228,7 +250,7 @@ vanna_agent/
 │   ├── observability.py      # Langfuse 可观测性集成
 │   └── user_resolver.py      # 用户解析
 ├── cli/app.py               # CLI 交互
-├── web/app.py               # FastAPI Web UI
+├── web/app.py               # 原生 FastAPI Web UI
 ├── feishu/bot.py             # 飞书机器人
 ├── eval.py                   # 评估脚本
 ├── eval_data.json            # 评估测试用例
@@ -238,7 +260,9 @@ vanna_agent/
 │       ├── ddl/
 │       ├── qa_pairs.json
 │       └── docs/
+├── public/files/             # Chainlit 文件下载目录
 └── data/                    # 运行时数据（gitignore）
+    ├── chainlit.db           # Chainlit 对话持久化（SQLite）
     ├── chroma/               # ChromaDB 向量索引
     ├── conversations/        # 对话历史
     ├── query_results/        # SQL 查询结果 CSV
