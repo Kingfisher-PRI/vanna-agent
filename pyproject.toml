@@ -14,4 +14,5 @@ dependencies = [
     "fastapi>=0.136.1",
     "chromadb>=1.5.8",
     "sentence-transformers>=5.4.1",
+    "sqlglot>=25.0.0",
 ]

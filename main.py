@@ -21,9 +21,13 @@ def main():
         from training.train import run_training
 
         asyncio.run(run_training())
+    elif mode == "eval":
+        from eval import run_eval
+
+        asyncio.run(run_eval())
     else:
         print(f"Unknown mode: {mode}")
-        print("Usage: python main.py [cli|web|feishu|train]")
+        print("Usage: python main.py [cli|web|feishu|train|eval]")
         sys.exit(1)
 
 

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "eval-1",
+    "question": "数据库里有哪些表？",
+    "expected_sql": "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name;",
+    "notes": "最简单：系统表查询"
+  },
+  {
+    "id": "eval-2",
+    "question": "查询sharpe最高的10个alpha",
+    "expected_sql": "SELECT id, expression, (performance_data->>'sharpe')::numeric AS sharpe FROM alphas WHERE performance_data->>'sharpe' IS NOT NULL ORDER BY sharpe DESC LIMIT 10;",
+    "notes": "ORDER BY + LIMIT + JSONB"
+  },
+  {
+    "id": "eval-3",
+    "question": "按作者统计alpha数量",
+    "expected_sql": "SELECT settings->>'user' AS author, COUNT(*) AS alpha_count FROM alphas GROUP BY settings->>'user' ORDER BY alpha_count DESC;",
+    "notes": "GROUP BY 聚合"
+  },
+  {
+    "id": "eval-4",
+    "question": "收益最好的10个alpha",
+    "expected_sql": "SELECT a.id, a.expression, (a.performance_data->>'returns')::numeric AS returns FROM alphas a WHERE a.performance_data->>'returns' IS NOT NULL ORDER BY returns DESC LIMIT 10;",
+    "notes": "简单别名 + JSONB"
+  },
+  {
+    "id": "eval-5",
+    "question": "按region统计数据集数量",
+    "expected_sql": "SELECT region, COUNT(*) AS dataset_count FROM wqb_datasets GROUP BY region ORDER BY dataset_count DESC;",
+    "notes": "不同表 + GROUP BY"
+  },
+  {
+    "id": "eval-6",
+    "question": "查看turnover最高的alpha",
+    "expected_sql": "SELECT id, expression, (performance_data->>'turnover')::numeric AS turnover FROM alphas WHERE performance_data->>'turnover' IS NOT NULL ORDER BY turnover DESC LIMIT 1;",
+    "notes": "JSONB 字段 + 排序"
+  },
+  {
+    "id": "eval-7",
+    "question": "按neutralization类型统计未提交alpha的数量",
+    "expected_sql": "SELECT settings->>'neutralization' AS neutralization_type, COUNT(*) AS alpha_count FROM alphas WHERE settings->>'stage' != 'SUBMITTED' OR settings->>'stage' IS NULL GROUP BY settings->>'neutralization' ORDER BY alpha_count DESC;",
+    "notes": "JSONB + 条件过滤 + GROUP BY"
+  }
+]

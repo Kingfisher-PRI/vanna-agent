@@ -19,6 +19,22 @@ class Settings(BaseSettings):
     chroma_persist_dir: str = "data/chroma"
     chroma_collection: str = "vanna_agent_memory"
 
+    # SQL 安全
+    sql_query_timeout_ms: int = 30000
+    sql_max_limit: int = 1000
+
+    # RAG 模式
+    rag_mode: str = "static"  # "static" | "dynamic"
+
+    # 模型分层
+    llm_summary_model: str = "glm-4.5-air"
+
+    # Langfuse 可观测性
+    langfuse_enabled: bool = False
+    langfuse_public_key: str = ""
+    langfuse_secret_key: str = ""
+    langfuse_host: str = "https://cloud.langfuse.com"
+
     # Web server
     web_host: str = "0.0.0.0"
     web_port: int = 8000
