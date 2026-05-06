@@ -21,3 +21,9 @@ training/data/
 # Chainlit
 .chainlit/
 public/files/
+
+# Claude Code local settings
+.claude/
+
+# macOS
+.DS_Store
